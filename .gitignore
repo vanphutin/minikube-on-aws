@@ -1,0 +1,17 @@
+# Terraform state — chứa sensitive data, không commit
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.backup
+terraform.tfstate.d/
+
+# Biến thực — chứa key pair name, region thật
+terraform.tfvars
+
+# Kubeconfig download về local khi apply stage 2
+kubeconfig.yaml
+minikube-key.pem
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1575 @@
+{
+  "version": 4,
+  "terraform_version": "1.15.5",
+  "serial": 32,
+  "lineage": "879f6177-0362-c40e-9334-643f2b6ebfaf",
+  "outputs": {
+    "alb_dns_name": {
+      "value": "minikube-on-aws-alb-1043646107.ap-southeast-1.elb.amazonaws.com",
+      "type": "string"
+    },
+    "minikube_public_ip": {
+      "value": "54.179.136.17",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "aws_lb_target_group_attachment",
+      "name": "minikube",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "availability_zone": null,
+            "id": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:targetgroup/minikube-on-aws-tg/4f3a1af6cc409442-2026060502451222160000000a",
+            "port": 30080,
+            "target_group_arn": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:targetgroup/minikube-on-aws-tg/4f3a1af6cc409442",
+            "target_id": "i-0c47ccd45dd828910"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.kubeconfig",
+            "module.compute.aws_iam_instance_profile.ec2",
+            "module.compute.aws_iam_role.minikube",
+            "module.compute.aws_instance.minikube",
+            "module.compute.aws_key_pair.ssh_key",
+            "module.compute.aws_security_group.ec2",
+            "module.compute.data.aws_ami.al2023",
+            "module.compute.tls_private_key.ssh_key",
+            "module.load_balancer.aws_lb_target_group.minikube",
+            "module.load_balancer.aws_security_group.alb",
+            "module.networking.aws_subnet.public_1",
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "kubeconfig",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "acceleration_status": "",
+            "acl": null,
+            "arn": "arn:aws:s3:::minikube-kubeconfig-20260605024440501100000002",
+            "bucket": "minikube-kubeconfig-20260605024440501100000002",
+            "bucket_domain_name": "minikube-kubeconfig-20260605024440501100000002.s3.amazonaws.com",
+            "bucket_prefix": "minikube-kubeconfig-",
+            "bucket_regional_domain_name": "minikube-kubeconfig-20260605024440501100000002.s3.ap-southeast-1.amazonaws.com",
+            "cors_rule": [],
+            "force_destroy": true,
+            "grant": [
+              {
+                "id": "aea8a48a250f3ccae49f64538aa428c2d47094b0f2d852e4c50cfa4161320e1c",
+                "permissions": [
+                  "FULL_CONTROL"
+                ],
+                "type": "CanonicalUser",
+                "uri": ""
+              }
+            ],
+            "hosted_zone_id": "Z3O0J2DXBE1FTB",
+            "id": "minikube-kubeconfig-20260605024440501100000002",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "object_lock_enabled": false,
+            "policy": "",
+            "region": "ap-southeast-1",
+            "replication_configuration": [],
+            "request_payer": "BucketOwner",
+            "server_side_encryption_configuration": [
+              {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "kms_master_key_id": "",
+                        "sse_algorithm": "AES256"
+                      }
+                    ],
+                    "bucket_key_enabled": false
+                  }
+                ]
+              }
+            ],
+            "tags": {
+              "Environment": "dev",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "versioning": [
+              {
+                "enabled": false,
+                "mfa_delete": false
+              }
+            ],
+            "website": [],
+            "website_domain": null,
+            "website_endpoint": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "kubeconfig",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "bucket": "minikube-kubeconfig-20260605024440501100000002",
+            "id": "minikube-kubeconfig-20260605024440501100000002",
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.kubeconfig"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "null_resource",
+      "name": "wait_for_minikube",
+      "provider": "provider[\"registry.terraform.io/hashicorp/null\"]",
+      "instances": [
+        {
+          "status": "tainted",
+          "schema_version": 0,
+          "attributes": {
+            "id": "4634704772952042529",
+            "triggers": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "dependencies": [
+            "aws_s3_bucket.kubeconfig",
+            "module.compute.aws_iam_instance_profile.ec2",
+            "module.compute.aws_iam_role.minikube",
+            "module.compute.aws_iam_role_policy.s3_kubeconfig",
+            "module.compute.aws_iam_role_policy_attachment.ssm",
+            "module.compute.aws_instance.minikube",
+            "module.compute.aws_key_pair.ssh_key",
+            "module.compute.aws_security_group.ec2",
+            "module.compute.data.aws_ami.al2023",
+            "module.compute.local_file.private_key",
+            "module.compute.tls_private_key.ssh_key",
+            "module.load_balancer.aws_security_group.alb",
+            "module.networking.aws_subnet.public_1",
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "data",
+      "type": "aws_ami",
+      "name": "al2023",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "architecture": "x86_64",
+            "arn": "arn:aws:ec2:ap-southeast-1::image/ami-0543dbdaf4e114be7",
+            "block_device_mappings": [
+              {
+                "device_name": "/dev/xvda",
+                "ebs": {
+                  "delete_on_termination": "true",
+                  "encrypted": "false",
+                  "iops": "3000",
+                  "snapshot_id": "snap-0742a70ad1e2b065c",
+                  "throughput": "125",
+                  "volume_initialization_rate": "0",
+                  "volume_size": "8",
+                  "volume_type": "gp3"
+                },
+                "no_device": "",
+                "virtual_name": ""
+              }
+            ],
+            "boot_mode": "uefi-preferred",
+            "creation_date": "2026-05-21T18:13:33.000Z",
+            "deprecation_time": "2026-08-19T18:49:00.000Z",
+            "description": "Amazon Linux 2023 AMI 2023.11.20260526.0 x86_64 HVM kernel-6.1",
+            "ena_support": true,
+            "executable_users": null,
+            "filter": [
+              {
+                "name": "name",
+                "values": [
+                  "al2023-ami-2023.*-kernel-6.1-x86_64"
+                ]
+              }
+            ],
+            "hypervisor": "xen",
+            "id": "ami-0543dbdaf4e114be7",
+            "image_id": "ami-0543dbdaf4e114be7",
+            "image_location": "amazon/al2023-ami-2023.11.20260526.0-kernel-6.1-x86_64",
+            "image_owner_alias": "amazon",
+            "image_type": "machine",
+            "imds_support": "v2.0",
+            "include_deprecated": false,
+            "kernel_id": "",
+            "last_launched_time": "",
+            "most_recent": true,
+            "name": "al2023-ami-2023.11.20260526.0-kernel-6.1-x86_64",
+            "name_regex": null,
+            "owner_id": "137112412989",
+            "owners": [
+              "amazon"
+            ],
+            "platform": "",
+            "platform_details": "Linux/UNIX",
+            "product_codes": [],
+            "public": true,
+            "ramdisk_id": "",
+            "root_device_name": "/dev/xvda",
+            "root_device_type": "ebs",
+            "root_snapshot_id": "snap-0742a70ad1e2b065c",
+            "sriov_net_support": "simple",
+            "state": "available",
+            "state_reason": {
+              "code": "UNSET",
+              "message": "UNSET"
+            },
+            "tags": {},
+            "timeouts": null,
+            "tpm_support": "",
+            "uefi_data": null,
+            "usage_operation": "RunInstances",
+            "virtualization_type": "hvm"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_iam_instance_profile",
+      "name": "ec2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::921993307628:instance-profile/minikube-on-aws-profile-20260605024442609500000004",
+            "create_date": "2026-06-05T02:44:43Z",
+            "id": "minikube-on-aws-profile-20260605024442609500000004",
+            "name": "minikube-on-aws-profile-20260605024442609500000004",
+            "name_prefix": "minikube-on-aws-profile-",
+            "path": "/",
+            "role": "minikube-on-aws-role-20260605024440497300000001",
+            "tags": {},
+            "tags_all": {},
+            "unique_id": "AIPA5NKYVMXWN4KM4W4IX"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_iam_role.minikube"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "minikube",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::921993307628:role/minikube-on-aws-role-20260605024440497300000001",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-06-05T02:44:42Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "minikube-on-aws-role-20260605024440497300000001",
+            "inline_policy": [
+              {
+                "name": "s3-kubeconfig-access-20260605024443449900000006",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:s3:::minikube-kubeconfig-20260605024440501100000002\",\"arn:aws:s3:::minikube-kubeconfig-20260605024440501100000002/*\"]}]}"
+              }
+            ],
+            "managed_policy_arns": [
+              "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+            ],
+            "max_session_duration": 3600,
+            "name": "minikube-on-aws-role-20260605024440497300000001",
+            "name_prefix": "minikube-on-aws-role-",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": {
+              "Environment": "dev",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Project": "minikube-on-aws"
+            },
+            "unique_id": "AROA5NKYVMXWITQD6Y3ZL"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA=="
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "s3_kubeconfig",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "minikube-on-aws-role-20260605024440497300000001:s3-kubeconfig-access-20260605024443449900000006",
+            "name": "s3-kubeconfig-access-20260605024443449900000006",
+            "name_prefix": "s3-kubeconfig-access-",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"s3:PutObject\",\"s3:GetObject\",\"s3:ListBucket\"],\"Effect\":\"Allow\",\"Resource\":[\"arn:aws:s3:::minikube-kubeconfig-20260605024440501100000002\",\"arn:aws:s3:::minikube-kubeconfig-20260605024440501100000002/*\"]}]}",
+            "role": "minikube-on-aws-role-20260605024440497300000001"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_s3_bucket.kubeconfig",
+            "module.compute.aws_iam_role.minikube"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "ssm",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "minikube-on-aws-role-20260605024440497300000001-20260605024442989200000005",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+            "role": "minikube-on-aws-role-20260605024440497300000001"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.compute.aws_iam_role.minikube"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "minikube",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "ami": "ami-0543dbdaf4e114be7",
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:instance/i-0c47ccd45dd828910",
+            "associate_public_ip_address": true,
+            "availability_zone": "ap-southeast-1a",
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_preference": "open",
+                "capacity_reservation_target": []
+              }
+            ],
+            "cpu_core_count": 1,
+            "cpu_options": [
+              {
+                "amd_sev_snp": "",
+                "core_count": 1,
+                "threads_per_core": 2
+              }
+            ],
+            "cpu_threads_per_core": 2,
+            "credit_specification": [
+              {
+                "cpu_credits": "unlimited"
+              }
+            ],
+            "disable_api_stop": false,
+            "disable_api_termination": false,
+            "ebs_block_device": [],
+            "ebs_optimized": false,
+            "enable_primary_ipv6": null,
+            "enclave_options": [
+              {
+                "enabled": false
+              }
+            ],
+            "ephemeral_block_device": [],
+            "get_password_data": false,
+            "hibernation": false,
+            "host_id": "",
+            "host_resource_group_arn": null,
+            "iam_instance_profile": "minikube-on-aws-profile-20260605024442609500000004",
+            "id": "i-0c47ccd45dd828910",
+            "instance_initiated_shutdown_behavior": "stop",
+            "instance_lifecycle": "",
+            "instance_market_options": [],
+            "instance_state": "running",
+            "instance_type": "t3.medium",
+            "ipv6_address_count": 0,
+            "ipv6_addresses": [],
+            "key_name": "minikube-key-20260605024441239400000003",
+            "launch_template": [],
+            "maintenance_options": [
+              {
+                "auto_recovery": "default"
+              }
+            ],
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_protocol_ipv6": "disabled",
+                "http_put_response_hop_limit": 2,
+                "http_tokens": "required",
+                "instance_metadata_tags": "disabled"
+              }
+            ],
+            "monitoring": false,
+            "network_interface": [],
+            "outpost_arn": "",
+            "password_data": "",
+            "placement_group": "",
+            "placement_partition_number": 0,
+            "primary_network_interface_id": "eni-0d466062a4407d9b1",
+            "private_dns": "ip-10-0-1-105.ap-southeast-1.compute.internal",
+            "private_dns_name_options": [
+              {
+                "enable_resource_name_dns_a_record": false,
+                "enable_resource_name_dns_aaaa_record": false,
+                "hostname_type": "ip-name"
+              }
+            ],
+            "private_ip": "10.0.1.105",
+            "public_dns": "ec2-54-179-136-17.ap-southeast-1.compute.amazonaws.com",
+            "public_ip": "54.179.136.17",
+            "root_block_device": [
+              {
+                "delete_on_termination": true,
+                "device_name": "/dev/xvda",
+                "encrypted": false,
+                "iops": 3000,
+                "kms_key_id": "",
+                "tags": {},
+                "tags_all": {},
+                "throughput": 125,
+                "volume_id": "vol-0f0656210caebd5a2",
+                "volume_size": 30,
+                "volume_type": "gp3"
+              }
+            ],
+            "secondary_private_ips": [],
+            "security_groups": [],
+            "source_dest_check": true,
+            "spot_instance_request_id": "",
+            "subnet_id": "subnet-07969705547b838ce",
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-ec2",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-ec2",
+              "Project": "minikube-on-aws"
+            },
+            "tenancy": "default",
+            "timeouts": null,
+            "user_data": "f0dc47d2346feeaa74d217741e9dd78561b31a79",
+            "user_data_base64": null,
+            "user_data_replace_on_change": false,
+            "volume_tags": null,
+            "vpc_security_group_ids": [
+              "sg-0f49f9a4464d747f2"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMCwicmVhZCI6OTAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_s3_bucket.kubeconfig",
+            "module.compute.aws_iam_instance_profile.ec2",
+            "module.compute.aws_iam_role.minikube",
+            "module.compute.aws_key_pair.ssh_key",
+            "module.compute.aws_security_group.ec2",
+            "module.compute.data.aws_ami.al2023",
+            "module.compute.tls_private_key.ssh_key",
+            "module.load_balancer.aws_security_group.alb",
+            "module.networking.aws_subnet.public_1",
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_key_pair",
+      "name": "ssh_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:key-pair/minikube-key-20260605024441239400000003",
+            "fingerprint": "90:62:a0:05:60:81:b7:86:2d:4c:31:c2:e5:c0:50:c3",
+            "id": "minikube-key-20260605024441239400000003",
+            "key_name": "minikube-key-20260605024441239400000003",
+            "key_name_prefix": "minikube-key-",
+            "key_pair_id": "key-090dc5659f1297e73",
+            "key_type": "rsa",
+            "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDBEWCIjYG1qdbNhlq4C0rlqlrQeEgLM0RUfBR6tU9izW8ROrhMSFCXt5Gz0ZmnAvG8H2vUP+7nW2j7N8h1C52bieARtnag73eIb05gT5yhQ37F/ySGV2EBQUbJgn/X0bI+C5/3fMsgInX8g2b3H0uZEuoHOi8OXCICxR7BYxHdZv05wGQIxJoepllV9Q/sBmFItcd3x/BcG90a2/NTJ+uygJOUxUHpUyfHeMd8tYavL3dHAjMj640d/Y1Clm6kAphED+LW0gZeT0pZjZRQFTqMT6E/25ecVU0QG4tR0Gv7RJU0l+9GUX3pDI3fm5iGYrXksv416W5HsTs9GVtDF8xAtVveTeq55CL/rH+XP58dzzeZgsgRP0rgtJIztCofwBmPEq/2bMmKgN5IV8g7ZrEXvvGYwG5PvaeM6ry7GD2FVm9EA80Urkg0So95kYaqBf5bqTqrVTWBrRSIX8sfbxgL7cLkokIgU21iSMlFe+WLk8XRa+xEqni2ki6v6DJnLX7m9TKv13NN5DWSMZOMf7rJdhBYfBnt86jArPwoG+M1ucHGr9oZHBuCNwGbzo9ITV2upG1TLFL7zmkKnFn442cJmy7Viu7U3xXXtCZkPYEaveMgfoXHiSLEpD81Owx4bLmLcg79PqIXRgm18Cu4oCe0hcRWbOmNMZigDJds0MOBWQ==",
+            "tags": {},
+            "tags_all": {}
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "module.compute.tls_private_key.ssh_key"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "ec2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:security-group/sg-0f49f9a4464d747f2",
+            "description": "Security group for Minikube EC2 Node",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0f49f9a4464d747f2",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 22,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 22
+              },
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 8443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 8443
+              },
+              {
+                "cidr_blocks": [],
+                "description": "",
+                "from_port": 30080,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [
+                  "sg-067262bc4af3ae40d"
+                ],
+                "self": false,
+                "to_port": 30080
+              }
+            ],
+            "name": "minikube-on-aws-ec2-sg",
+            "name_prefix": "",
+            "owner_id": "921993307628",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-ec2-sg",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-ec2-sg",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.load_balancer.aws_security_group.alb",
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "local_file",
+      "name": "private_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/local\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "content": "-----BEGIN RSA PRIVATE KEY-----\nMIIJJwIBAAKCAgEAwRFgiI2BtanWzYZauAtK5apa0HhICzNEVHwUerVPYs1vETq4\nTEhQl7eRs9GZpwLxvB9r1D/u51to+zfIdQudm4ngEbZ2oO93iG9OYE+coUN+xf8k\nhldhAUFGyYJ/19GyPguf93zLICJ1/INm9x9LmRLqBzovDlwiAsUewWMR3Wb9OcBk\nCMSaHqZZVfUP7AZhSLXHd8fwXBvdGtvzUyfrsoCTlMVB6VMnx3jHfLWGry93RwIz\nI+uNHf2NQpZupAKYRA/i1tIGXk9KWY2UUBU6jE+hP9uXnFVNEBuLUdBr+0SVNJfv\nRlF96QyN35uYhmK15LL+NeluR7E7PRlbQxfMQLVb3k3queQi/6x/lz+fHc83mYLI\nET9K4LSSM7QqH8AZjxKv9mzJioDeSFfIO2axF77xmMBuT72njOq8uxg9hVZvRAPN\nFK5INEqPeZGGqgX+W6k6q1U1ga0UiF/LH28YC+3C5KJCIFNtYkjJRXvli5PF0Wvs\nRKp4tpIur+gyZy1+5vUyr9dzTeQ1kjGTjH+6yXYQWHwZ7fOowKz8KBvjNbnBxq/a\nGRwbgjcBm86PSE1drqRtUyxS+85pCpxZ+ONnCZsu1Yru1N8V17QmZD2BGr3jIH6F\nx4kixKQ/NTsMeGy5i3IO/T6iF0YJtfAruKAntIXEVmzpjTGYoAyXbNDDgVkCAwEA\nAQKCAgAB8mRXF5h9PwqeCaddrXQLmx2Wv214RAPK8t+la/qgGLdeSWUC7+jibHu9\npL4BVfzWC15/RkbpBJ4Y9dfmM/bs5SorQ45U92d/KrS9DHUJ4Pk3JVYRzwPB+Okb\n0xVXgu6rxFrQTzYglIqqUp6aU1YtPvq5KIFT03TeoJEXHP19acS8f32VB+jHFupV\n/P00ZhZbVaDH3Umzeu68ISw89rZgTiMKRLipJDuFmWjCtFDB8J8p3G3RTXsNYYKV\nuHPCTnxkTHORadeeBrKo8s32oelPzOXDE/E43X2fcfVfsPhYESeMljgzLQoM2iGO\nZa5pfIAwewxxMHGxGRgiZnLFbZIBZjpa681Mpr0BIABgMJudyCuI5G6Exuv6iQvu\nWgfR0RO/aR1BgmhMESGeanMJZvgoiI0gH5zIMe37oJyYPwUkQkKd67SkZuUcol8y\n4+ioZtMHQqAYD3jhQ7swIkIiR2cKqxSnrxH3G5fKF8kII1dxnSkJpdReMH3syRTj\nzmx2I6AcWbbQMHkb+dG4bodY3O3XEp94W0wf61iivdsTtiRFo+N+ml1YLFezRiA/\n9lxOnZRHBSmznnj5Y0agFh76edQ1pJSAcEZVasOijeo5qoYf+zxXjTHbOV1JDPio\n2T+t3yTOQL7s10f64u0eLfN5Kn1k6DqH4BVAKufgEmgKzqVcAQKCAQEA/jCASoOv\nUlJdxYbOcN4Dl0C/3WynCkC5nalnA18sf2RuO2DfwC9ugOb7tN+i6vSdytOf4ey4\nN6PzwxFZbMVDuAp2VUvbwBHLj2X8ZKZunesSAfR6RZjIfK2Xnkh4MhzqAMy00qsV\nwFYcCE5h6twXx4ldXwwTD28EXtBeDgQfTlH3k/FC8Y/xk3O9GOAt5QNVGlgodIPJ\nYwzWDaL8ANtdBsXz/0KZs6BZyC4Ddmx3IPm9wP5pbaqx8gtESMC0OSH8+QH/08QU\n3H/bGHP6rq08+crGwarKMNNI8l23fMrKWAkiDqSQ9hADrsgJ11CTTCqEhlklq+Wl\ny+lBWvuF40TmmQKCAQEAwnFsrDZ/w4hNLOSRFlPuzfozpAknr0Sw0cacj2mAWlUX\nbnWVpHyYg3alCtOfySkGBPYyzOO6VT8X+92EyyPBdorOjYaaniilXJisx+P8TIQJ\nX1ydeQ6MPPRwsZRgB6z3RFP3sUoM9ZRaOmZVFsnGIVErVJbqxSmE/GBMzjwCHEi5\njBSG9m36VkxOFSJIsZN7tH6yqlG2+ftJnaXRptMGyjq4LnQ0RI86inWYN+9OLHy4\n4WH+JyE0LnwgWfAHz6KOYAs8kTywT6dLlfi+tjMTXF/gR/yVm9k6Z9aajiDRLeIC\nE9L0AaO4X1yxN4myPIeMVtnwizteGE3QsclAwO/owQKCAQAN1bf11ksBkQgXiynL\nTNonLlgDBjnlPfacVS8NKO30FRRG2RP0kuBR1cCXbKCiZyP7eR83nbm9FYhb8qLK\nX8Y6yx77r4BLaOyKZoOhOsnEgJnfT14kUZd/6bbZ35njKF24I2woFzW83TLzZMjB\njq8gpiJV3QNgkKtNOcwUuTa2/ZEbFUOOgEYmv2LoarM0xsSoBWpWRSH96SHxZhCP\nP2FF0Bpip05UT4LzeUWo+WhWfCFO0soMNQEwalqSFyL4BRiOuQQik4aLJc5X+2AG\nh9lMwzOkMNaGZ8mNn3owKZ1vwzd+UoitS9vXdH3MoU8TEzFZWprJS1uFyLFM8Wmt\nH//pAoIBAEPvwVqCSC2XR++xhIfal4tcKgLcOANi6qzAyh7Ja9Ej/eXYK4qnBdqY\n751Sx3dPYA0HwEQaJRZ3zvdvNGCNg6DZasXEC+3Kocwyg9vralGJqISrJVIQpSr+\n9Qj2oH7ODi7Pb7F///sl9EiHTJ+DrDgj1hHeEPUGRrKvKua7zLj5J+srmOQtFNRm\nILn9moyAzS4JPn+HwXiiNdxg/VleTfcGgSep7kEuEfQiliak9BlTEn2c8WHWlhbP\nw7XoybHgSAKCqozMOYX7G8uwd2HNgqw5y3EbbWJgiamSL7oM+UkguD0Y7axM+bRH\n/Js8/wtrCLuntgXPnla7iXk0qe0/ZYECggEABVs+1/DyJua/HG1hyX4VGUqJ4QIW\ns+ZBEaZ5kHJ4snIHCePVcU0JNhdkRTrRPyUZ3nhx6R8bs/qEDp5KiAbjaNA4SR6A\nyUpvgktmrPkCj2Z11t7LGfUdWdzGPRQtJZSnfwhe1UmnVcX1afcbX4Qwzh6XmQf2\nQsSR7WzGtEvxtOe0Z5rrASGWsCkB34QY/mMcpdnGMSC4icO7EKkzfqu+J7Es6Ey4\nI1SmzV8cGBx8EgbMCA8DHjzAu/vzzj+kaKssP1XeeVaW+qqCO+IYNJm9aRLPWn7q\nEk7D7gtEVFF3n4qiLzZEIjOKJIKH6VdaBCsTrI1E637PXWa5QVdeZ+dr0w==\n-----END RSA PRIVATE KEY-----\n",
+            "content_base64": null,
+            "content_base64sha256": "3kaP1z0qbuQxMbL7/l/gNL8z6VlsUpvvG4PGF8rPJl0=",
+            "content_base64sha512": "untp6Fbmk0gHu8U+fWhWbhWrGzDfDVWIYsl8urEVIqgt4Im2y/tbfISE+VQRaiu3L3kxjI5TJ29pY1fM7UCfPQ==",
+            "content_md5": "658d820d4c4e806c02c7c665e4a41539",
+            "content_sha1": "e95711f9d20f8821f41c6b43009064e28bb4b655",
+            "content_sha256": "de468fd73d2a6ee43131b2fbfe5fe034bf33e9596c529bef1b83c617cacf265d",
+            "content_sha512": "ba7b69e856e6934807bbc53e7d68566e15ab1b30df0d558862c97cbab11522a82de089b6cbfb5b7c8484f954116a2bb72f79318c8e53276f696357cced409f3d",
+            "directory_permission": "0777",
+            "file_permission": "0600",
+            "filename": "./minikube-key.pem",
+            "id": "e95711f9d20f8821f41c6b43009064e28bb4b655",
+            "sensitive_content": null,
+            "source": null
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "content"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "sensitive_content"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "dependencies": [
+            "module.compute.tls_private_key.ssh_key"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.compute",
+      "mode": "managed",
+      "type": "tls_private_key",
+      "name": "ssh_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/tls\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "algorithm": "RSA",
+            "ecdsa_curve": "P224",
+            "id": "035054105e15b1e05651b92f4daf153d7bebcc3d",
+            "private_key_openssh": "-----BEGIN OPENSSH PRIVATE KEY-----\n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\n-----END OPENSSH PRIVATE KEY-----\n",
+            "private_key_pem": "-----BEGIN RSA PRIVATE KEY-----\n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\n-----END RSA PRIVATE KEY-----\n",
+            "private_key_pem_pkcs8": "-----BEGIN PRIVATE KEY-----\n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\nV1oEKxOsjUTrfs9dZrlBV15n52vT\n-----END PRIVATE KEY-----\n",
+            "public_key_fingerprint_md5": "79:6a:24:84:1b:45:1a:cb:98:3c:98:9b:87:d7:16:c7",
+            "public_key_fingerprint_sha256": "SHA256:cFz/SJsnuGzOotkzYffv6JTaDI57ArFGxrxclirOymg",
+            "public_key_openssh": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDBEWCIjYG1qdbNhlq4C0rlqlrQeEgLM0RUfBR6tU9izW8ROrhMSFCXt5Gz0ZmnAvG8H2vUP+7nW2j7N8h1C52bieARtnag73eIb05gT5yhQ37F/ySGV2EBQUbJgn/X0bI+C5/3fMsgInX8g2b3H0uZEuoHOi8OXCICxR7BYxHdZv05wGQIxJoepllV9Q/sBmFItcd3x/BcG90a2/NTJ+uygJOUxUHpUyfHeMd8tYavL3dHAjMj640d/Y1Clm6kAphED+LW0gZeT0pZjZRQFTqMT6E/25ecVU0QG4tR0Gv7RJU0l+9GUX3pDI3fm5iGYrXksv416W5HsTs9GVtDF8xAtVveTeq55CL/rH+XP58dzzeZgsgRP0rgtJIztCofwBmPEq/2bMmKgN5IV8g7ZrEXvvGYwG5PvaeM6ry7GD2FVm9EA80Urkg0So95kYaqBf5bqTqrVTWBrRSIX8sfbxgL7cLkokIgU21iSMlFe+WLk8XRa+xEqni2ki6v6DJnLX7m9TKv13NN5DWSMZOMf7rJdhBYfBnt86jArPwoG+M1ucHGr9oZHBuCNwGbzo9ITV2upG1TLFL7zmkKnFn442cJmy7Viu7U3xXXtCZkPYEaveMgfoXHiSLEpD81Owx4bLmLcg79PqIXRgm18Cu4oCe0hcRWbOmNMZigDJds0MOBWQ==\n",
+            "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAwRFgiI2BtanWzYZauAtK\n5apa0HhICzNEVHwUerVPYs1vETq4TEhQl7eRs9GZpwLxvB9r1D/u51to+zfIdQud\nm4ngEbZ2oO93iG9OYE+coUN+xf8khldhAUFGyYJ/19GyPguf93zLICJ1/INm9x9L\nmRLqBzovDlwiAsUewWMR3Wb9OcBkCMSaHqZZVfUP7AZhSLXHd8fwXBvdGtvzUyfr\nsoCTlMVB6VMnx3jHfLWGry93RwIzI+uNHf2NQpZupAKYRA/i1tIGXk9KWY2UUBU6\njE+hP9uXnFVNEBuLUdBr+0SVNJfvRlF96QyN35uYhmK15LL+NeluR7E7PRlbQxfM\nQLVb3k3queQi/6x/lz+fHc83mYLIET9K4LSSM7QqH8AZjxKv9mzJioDeSFfIO2ax\nF77xmMBuT72njOq8uxg9hVZvRAPNFK5INEqPeZGGqgX+W6k6q1U1ga0UiF/LH28Y\nC+3C5KJCIFNtYkjJRXvli5PF0WvsRKp4tpIur+gyZy1+5vUyr9dzTeQ1kjGTjH+6\nyXYQWHwZ7fOowKz8KBvjNbnBxq/aGRwbgjcBm86PSE1drqRtUyxS+85pCpxZ+ONn\nCZsu1Yru1N8V17QmZD2BGr3jIH6Fx4kixKQ/NTsMeGy5i3IO/T6iF0YJtfAruKAn\ntIXEVmzpjTGYoAyXbNDDgVkCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+            "rsa_bits": 4096
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_openssh"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_pem"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_pem_pkcs8"
+              }
+            ]
+          ],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "module": "module.load_balancer",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "access_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "arn": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:loadbalancer/app/minikube-on-aws-alb/5bef7c0a0a7ca09e",
+            "arn_suffix": "app/minikube-on-aws-alb/5bef7c0a0a7ca09e",
+            "client_keep_alive": 3600,
+            "connection_logs": [
+              {
+                "bucket": "",
+                "enabled": false,
+                "prefix": ""
+              }
+            ],
+            "customer_owned_ipv4_pool": "",
+            "desync_mitigation_mode": "defensive",
+            "dns_name": "minikube-on-aws-alb-1043646107.ap-southeast-1.elb.amazonaws.com",
+            "dns_record_client_routing_policy": null,
+            "drop_invalid_header_fields": false,
+            "enable_cross_zone_load_balancing": true,
+            "enable_deletion_protection": false,
+            "enable_http2": true,
+            "enable_tls_version_and_cipher_suite_headers": false,
+            "enable_waf_fail_open": false,
+            "enable_xff_client_port": false,
+            "enable_zonal_shift": false,
+            "enforce_security_group_inbound_rules_on_private_link_traffic": "",
+            "id": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:loadbalancer/app/minikube-on-aws-alb/5bef7c0a0a7ca09e",
+            "idle_timeout": 60,
+            "internal": false,
+            "ip_address_type": "ipv4",
+            "ipam_pools": [],
+            "load_balancer_type": "application",
+            "minimum_load_balancer_capacity": [],
+            "name": "minikube-on-aws-alb",
+            "name_prefix": "",
+            "preserve_host_header": false,
+            "security_groups": [
+              "sg-067262bc4af3ae40d"
+            ],
+            "subnet_mapping": [
+              {
+                "allocation_id": "",
+                "ipv6_address": "",
+                "outpost_id": "",
+                "private_ipv4_address": "",
+                "subnet_id": "subnet-07969705547b838ce"
+              },
+              {
+                "allocation_id": "",
+                "ipv6_address": "",
+                "outpost_id": "",
+                "private_ipv4_address": "",
+                "subnet_id": "subnet-090b919a07a9f5719"
+              }
+            ],
+            "subnets": [
+              "subnet-07969705547b838ce",
+              "subnet-090b919a07a9f5719"
+            ],
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-alb",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-alb",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6",
+            "xff_header_processing_mode": "append",
+            "zone_id": "Z1LMS91P8CMLE5"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6NjAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.load_balancer.aws_security_group.alb",
+            "module.networking.aws_subnet.public_1",
+            "module.networking.aws_subnet.public_2",
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.load_balancer",
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "http",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "alpn_policy": null,
+            "arn": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:listener/app/minikube-on-aws-alb/5bef7c0a0a7ca09e/218845ce1f98339a",
+            "certificate_arn": null,
+            "default_action": [
+              {
+                "authenticate_cognito": [],
+                "authenticate_oidc": [],
+                "fixed_response": [],
+                "forward": [],
+                "order": 1,
+                "redirect": [],
+                "target_group_arn": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:targetgroup/minikube-on-aws-tg/4f3a1af6cc409442",
+                "type": "forward"
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:listener/app/minikube-on-aws-alb/5bef7c0a0a7ca09e/218845ce1f98339a",
+            "load_balancer_arn": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:loadbalancer/app/minikube-on-aws-alb/5bef7c0a0a7ca09e",
+            "mutual_authentication": [],
+            "port": 80,
+            "protocol": "HTTP",
+            "routing_http_request_x_amzn_mtls_clientcert_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_issuer_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_leaf_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_subject_header_name": null,
+            "routing_http_request_x_amzn_mtls_clientcert_validity_header_name": null,
+            "routing_http_request_x_amzn_tls_cipher_suite_header_name": null,
+            "routing_http_request_x_amzn_tls_version_header_name": null,
+            "routing_http_response_access_control_allow_credentials_header_value": "",
+            "routing_http_response_access_control_allow_headers_header_value": "",
+            "routing_http_response_access_control_allow_methods_header_value": "",
+            "routing_http_response_access_control_allow_origin_header_value": "",
+            "routing_http_response_access_control_expose_headers_header_value": "",
+            "routing_http_response_access_control_max_age_header_value": "",
+            "routing_http_response_content_security_policy_header_value": "",
+            "routing_http_response_server_enabled": true,
+            "routing_http_response_strict_transport_security_header_value": "",
+            "routing_http_response_x_content_type_options_header_value": "",
+            "routing_http_response_x_frame_options_header_value": "",
+            "ssl_policy": "",
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-alb-listener",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-alb-listener",
+              "Project": "minikube-on-aws"
+            },
+            "tcp_idle_timeout_seconds": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsInVwZGF0ZSI6MzAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "module.load_balancer.aws_lb.main",
+            "module.load_balancer.aws_lb_target_group.minikube",
+            "module.load_balancer.aws_security_group.alb",
+            "module.networking.aws_subnet.public_1",
+            "module.networking.aws_subnet.public_2",
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.load_balancer",
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "minikube",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:targetgroup/minikube-on-aws-tg/4f3a1af6cc409442",
+            "arn_suffix": "targetgroup/minikube-on-aws-tg/4f3a1af6cc409442",
+            "connection_termination": null,
+            "deregistration_delay": "300",
+            "health_check": [
+              {
+                "enabled": true,
+                "healthy_threshold": 2,
+                "interval": 30,
+                "matcher": "200",
+                "path": "/",
+                "port": "30080",
+                "protocol": "HTTP",
+                "timeout": 5,
+                "unhealthy_threshold": 2
+              }
+            ],
+            "id": "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:targetgroup/minikube-on-aws-tg/4f3a1af6cc409442",
+            "ip_address_type": "ipv4",
+            "lambda_multi_value_headers_enabled": false,
+            "load_balancer_arns": [
+              "arn:aws:elasticloadbalancing:ap-southeast-1:921993307628:loadbalancer/app/minikube-on-aws-alb/5bef7c0a0a7ca09e"
+            ],
+            "load_balancing_algorithm_type": "round_robin",
+            "load_balancing_anomaly_mitigation": "off",
+            "load_balancing_cross_zone_enabled": "use_load_balancer_configuration",
+            "name": "minikube-on-aws-tg",
+            "name_prefix": "",
+            "port": 30080,
+            "preserve_client_ip": null,
+            "protocol": "HTTP",
+            "protocol_version": "HTTP1",
+            "proxy_protocol_v2": false,
+            "slow_start": 0,
+            "stickiness": [
+              {
+                "cookie_duration": 86400,
+                "cookie_name": "",
+                "enabled": false,
+                "type": "lb_cookie"
+              }
+            ],
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-alb-tg",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-alb-tg",
+              "Project": "minikube-on-aws"
+            },
+            "target_failover": [
+              {
+                "on_deregistration": null,
+                "on_unhealthy": null
+              }
+            ],
+            "target_group_health": [
+              {
+                "dns_failover": [
+                  {
+                    "minimum_healthy_targets_count": "1",
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ],
+                "unhealthy_state_routing": [
+                  {
+                    "minimum_healthy_targets_count": 1,
+                    "minimum_healthy_targets_percentage": "off"
+                  }
+                ]
+              }
+            ],
+            "target_health_state": [
+              {
+                "enable_unhealthy_connection_termination": null,
+                "unhealthy_draining_interval": null
+              }
+            ],
+            "target_type": "instance",
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.load_balancer",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "alb",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:security-group/sg-067262bc4af3ae40d",
+            "description": "Security group for Application Load Balancer",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-067262bc4af3ae40d",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 80,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 80
+              }
+            ],
+            "name": "minikube-on-aws-alb-sg",
+            "name_prefix": "",
+            "owner_id": "921993307628",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-alb-sg",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-alb-sg",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "data",
+      "type": "aws_availability_zones",
+      "name": "available",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "all_availability_zones": null,
+            "exclude_names": null,
+            "exclude_zone_ids": null,
+            "filter": null,
+            "group_names": [
+              "ap-southeast-1-zg-1"
+            ],
+            "id": "ap-southeast-1",
+            "names": [
+              "ap-southeast-1a",
+              "ap-southeast-1b",
+              "ap-southeast-1c"
+            ],
+            "state": "available",
+            "timeouts": null,
+            "zone_ids": [
+              "apse1-az2",
+              "apse1-az1",
+              "apse1-az3"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:internet-gateway/igw-01739d6d72dec73b8",
+            "id": "igw-01739d6d72dec73b8",
+            "owner_id": "921993307628",
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-igw",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-igw",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:route-table/rtb-05a5c873fd9e15500",
+            "id": "rtb-05a5c873fd9e15500",
+            "owner_id": "921993307628",
+            "propagating_vgws": [],
+            "route": [],
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-private-rt",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-private-rt",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:route-table/rtb-01211c3344dc4472e",
+            "id": "rtb-01211c3344dc4472e",
+            "owner_id": "921993307628",
+            "propagating_vgws": [],
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-01739d6d72dec73b8",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-public-rt",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-public-rt",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_internet_gateway.main",
+            "module.networking.aws_vpc.main"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-03a1d5106792bb49e",
+            "route_table_id": "rtb-05a5c873fd9e15500",
+            "subnet_id": "subnet-03566dcb15fa71c5a",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_route_table.private",
+            "module.networking.aws_subnet.private",
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public_1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0afc585ee6f429251",
+            "route_table_id": "rtb-01211c3344dc4472e",
+            "subnet_id": "subnet-07969705547b838ce",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_internet_gateway.main",
+            "module.networking.aws_route_table.public",
+            "module.networking.aws_subnet.public_1",
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public_2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-062e6e3952f47d321",
+            "route_table_id": "rtb-01211c3344dc4472e",
+            "subnet_id": "subnet-090b919a07a9f5719",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "module.networking.aws_internet_gateway.main",
+            "module.networking.aws_route_table.public",
+            "module.networking.aws_subnet.public_2",
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:subnet/subnet-03566dcb15fa71c5a",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-southeast-1a",
+            "availability_zone_id": "apse1-az2",
+            "cidr_block": "10.0.3.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-03566dcb15fa71c5a",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "921993307628",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-private",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-private",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public_1",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:subnet/subnet-07969705547b838ce",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-southeast-1a",
+            "availability_zone_id": "apse1-az2",
+            "cidr_block": "10.0.1.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-07969705547b838ce",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "921993307628",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-public-1",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-public-1",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public_2",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:subnet/subnet-090b919a07a9f5719",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "ap-southeast-1b",
+            "availability_zone_id": "apse1-az1",
+            "cidr_block": "10.0.2.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-090b919a07a9f5719",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "921993307628",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-public-2",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc-public-2",
+              "Project": "minikube-on-aws"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-04eb88cf2e8b607b6"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "module.networking.aws_vpc.main",
+            "module.networking.data.aws_availability_zones.available"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.networking",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:ap-southeast-1:921993307628:vpc/vpc-04eb88cf2e8b607b6",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-091c80bc0a1baad44",
+            "default_route_table_id": "rtb-0d415575eddc26acd",
+            "default_security_group_id": "sg-0474ffccf7db02d40",
+            "dhcp_options_id": "dopt-035636c5e5bb9e03a",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-04eb88cf2e8b607b6",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-0d415575eddc26acd",
+            "owner_id": "921993307628",
+            "tags": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc",
+              "Project": "minikube-on-aws"
+            },
+            "tags_all": {
+              "Environment": "dev",
+              "Name": "minikube-on-aws-vpc",
+              "Project": "minikube-on-aws"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
